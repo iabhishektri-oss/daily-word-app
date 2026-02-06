@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word of the Day! 🌟</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Bubblegum+Sans&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B9D;
+            --secondary: #FFA834;
+            --tertiary: #4ECDC4;
+            --purple: #C471ED;
+            --yellow: #FFF07C;
+            --bg: #FFF5F7;
+            --text: #2D3142;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #FFE5EC 0%, #FFF5E6 50%, #E5F8F6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Floating background shapes */
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+        
+        .shape2 {
+            width: 200px;
+            height: 200px;
+            background: var(--tertiary);
+            bottom: -50px;
+            right: -50px;
+            animation-delay: 5s;
+        }
+        
+        .shape3 {
+            width: 150px;
+            height: 150px;
+            background: var(--secondary);
+            top: 50%;
+            right: 10%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+        
+        .container {
+            background: white;
+            border-radius: 40px;
+            padding: 50px 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 
+                0 20px 60px rgba(255, 107, 157, 0.2),
+                0 0 0 8px rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 1;
+            animation: slideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        
+        .title {
+            font-family: 'Bubblegum Sans', cursive;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .date {
+            color: var(--purple);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .word-card {
+            background: linear-gradient(135deg, var(--tertiary), var(--purple));
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            animation: cardPulse 3s infinite;
+        }
+        
+        @keyframes cardPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .word-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            animation: shimmer 3s linear infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .word {
+            font-family: 'Bubblegum Sans', cursive;
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+            animation: wordReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s backwards;
+        }
+        
+        @keyframes wordReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.5) rotate(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+        
+        .pronunciation {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .part-of-speech {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            color: white;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .definition {
+            background: var(--bg);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .definition-label {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .definition-text {
+            color: var(--text);
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+        
+        .example {
+            background: #FFF9E6;
+            border-radius: 20px;
+            padding: 25px;
+            border-left: 5px solid var(--yellow);
+            margin-bottom: 25px;
+        }
+        
+        .example-label {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .example-text {
+            color: var(--text);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        
+        .fun-fact {
+            background: linear-gradient(135deg, #FFE5F4, #E5F4FF);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 3px dashed var(--primary);
+        }
+        
+        .fun-fact-label {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .fun-fact-text {
+            color: var(--text);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 20px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.3);
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 15px 35px rgba(255, 107, 157, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 3px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .streak-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(255, 165, 0, 0.3);
+            animation: wiggle 1s infinite;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+        }
+        
+        .streak-emoji {
+            font-size: 1.5rem;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Word of the Day! 🌟</h1>
+            <p class="date" id="currentDate"></p>
+            <div class="streak-badge">
+                <span class="streak-emoji">🔥</span>
+                <span id="streakCount">Day 1</span>
+            </div>
+        </div>
+        
+        <div class="word-card">
+            <div class="word" id="wordDisplay">SPARKLE</div>
+            <div class="pronunciation" id="pronunciation">/ˈspɑːr.kəl/</div>
+            <div class="part-of-speech" id="partOfSpeech">verb</div>
+        </div>
+        
+        <div class="definition">
+            <div class="definition-label">📖 What it means</div>
+            <div class="definition-text" id="definition">
+                To shine with many small flashes of light, like stars or diamonds in the sunlight!
+            </div>
+        </div>
+        
+        <div class="example">
+            <div class="example-label">💬 Use it like this</div>
+            <div class="example-text" id="example">
+                "The snow sparkled in the morning sun like a blanket of tiny diamonds."
+            </div>
+        </div>
+        
+        <div class="fun-fact">
+            <div class="fun-fact-label">✨ Fun Fact!</div>
+            <div class="fun-fact-text" id="funFact">
+                The word "sparkle" sounds just like what it means! This is called onomatopoeia. Try saying it out loud - doesn't it sound shiny?
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="sayWord()">
+                <span>🔊 Say it!</span>
+            </button>
+            <button class="btn btn-secondary" onclick="newWord()">
+                <span>🎲 New Word</span>
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // Word database with child-friendly vocabulary
+        const words = [
+            {
+                word: "SPARKLE",
+                pronunciation: "/ˈspɑːr.kəl/",
+                partOfSpeech: "verb",
+                definition: "To shine with many small flashes of light, like stars or diamonds in the sunlight!",
+                example: "The snow sparkled in the morning sun like a blanket of tiny diamonds.",
+                funFact: "The word 'sparkle' sounds just like what it means! This is called onomatopoeia. Try saying it out loud - doesn't it sound shiny?"
+            },
+            {
+                word: "GIGGLE",
+                pronunciation: "/ˈɡɪɡ.əl/",
+                partOfSpeech: "verb",
+                definition: "To laugh in a light, silly, happy way, often because something is funny or you're having fun!",
+                example: "The children couldn't stop giggling when the puppy chased its own tail.",
+                funFact: "Everyone giggles differently! Scientists say your giggle is as unique as your fingerprint. What does your giggle sound like?"
+            },
+            {
+                word: "COZY",
+                pronunciation: "/ˈkəʊ.zi/",
+                partOfSpeech: "adjective",
+                definition: "Warm, comfortable, and safe - like being wrapped in a soft blanket on a cold day!",
+                example: "She felt cozy reading her favorite book under the blankets with hot chocolate.",
+                funFact: "In America they spell it 'cozy' but in Britain they spell it 'cosy' - both are correct! It's the same word with different spellings."
+            },
+            {
+                word: "CURIOUS",
+                pronunciation: "/ˈkjʊə.ri.əs/",
+                partOfSpeech: "adjective",
+                definition: "Wanting to learn and know more about things. When you ask lots of questions, you're being curious!",
+                example: "The curious cat explored every corner of the new house.",
+                funFact: "Being curious is like being a detective! Scientists are super curious - that's why they do experiments to find answers."
+            },
+            {
+                word: "MAGNIFICENT",
+                pronunciation: "/mæɡˈnɪf.ɪ.sənt/",
+                partOfSpeech: "adjective",
+                definition: "Extremely beautiful, impressive, or amazing - so wonderful it takes your breath away!",
+                example: "The rainbow after the storm was absolutely magnificent.",
+                funFact: "This word comes from Latin words meaning 'great' and 'to make' - so magnificent things are made great!"
+            },
+            {
+                word: "ADVENTURE",
+                pronunciation: "/ədˈven.tʃər/",
+                partOfSpeech: "noun",
+                definition: "An exciting experience or journey where you try something new and don't know exactly what will happen!",
+                example: "Going camping in the forest was a real adventure for the whole family.",
+                funFact: "The word 'adventure' comes from a Latin word meaning 'what's about to happen'. Every day can be an adventure!"
+            },
+            {
+                word: "DELICIOUS",
+                pronunciation: "/dɪˈlɪʃ.əs/",
+                partOfSpeech: "adjective",
+                definition: "Tasting or smelling really, really good - so yummy it makes you happy!",
+                example: "The birthday cake was so delicious that everyone wanted a second slice.",
+                funFact: "Your tongue has about 10,000 tiny taste buds that help you taste if something is delicious!"
+            },
+            {
+                word: "IMAGINE",
+                pronunciation: "/ɪˈmædʒ.ɪn/",
+                partOfSpeech: "verb",
+                definition: "To create pictures or ideas in your mind, like thinking about dragons or what it would be like to fly!",
+                example: "She loved to imagine she was a brave astronaut exploring distant planets.",
+                funFact: "When you imagine things, your brain uses the same parts that light up when you actually see them! Your imagination is powerful."
+            },
+            {
+                word: "GENTLE",
+                pronunciation: "/ˈdʒen.təl/",
+                partOfSpeech: "adjective",
+                definition: "Kind, calm, and careful - like how you'd hold a baby bird or pet a kitten.",
+                example: "He was very gentle when he held his baby sister for the first time.",
+                funFact: "The word 'gentle' is related to 'gentleman' - someone who is kind and polite to everyone!"
+            },
+            {
+                word: "FANTASTIC",
+                pronunciation: "/fænˈtæs.tɪk/",
+                partOfSpeech: "adjective",
+                definition: "Extremely good, wonderful, or amazing - so great it's almost like magic!",
+                example: "The magician's tricks were absolutely fantastic and amazed everyone.",
+                funFact: "'Fantastic' comes from the word 'fantasy' - things that are so amazing they seem like they came from your imagination!"
+            }
+        ];
+        
+        let currentWordIndex = 0;
+        let streak = 1;
+        
+        // Set current date
+        function setDate() {
+            const options = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
+            const today = new Date().toLocaleDateString('en-GB', options);
+            document.getElementById('currentDate').textContent = today;
+        }
+        
+        // Load streak from localStorage
+        function loadStreak() {
+            const savedStreak = localStorage.getItem('wordStreak');
+            const lastVisit = localStorage.getItem('lastVisit');
+            const today = new Date().toDateString();
+            
+            if (lastVisit === today && savedStreak) {
+                streak = parseInt(savedStreak);
+            } else if (lastVisit) {
+                const lastDate = new Date(lastVisit);
+                const currentDate = new Date();
+                const dayDiff = Math.floor((currentDate - lastDate) / (1000 * 60 * 60 * 24));
+                
+                if (dayDiff === 1) {
+                    streak = savedStreak ? parseInt(savedStreak) + 1 : 1;
+                } else if (dayDiff > 1) {
+                    streak = 1;
+                }
+            }
+            
+            localStorage.setItem('wordStreak', streak);
+            localStorage.setItem('lastVisit', today);
+            updateStreakDisplay();
+        }
+        
+        function updateStreakDisplay() {
+            document.getElementById('streakCount').textContent = `Day ${streak}`;
+        }
+        
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#FF6B9D', '#FFA834', '#4ECDC4', '#C471ED', '#FFF07C'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animation = `confettiFall ${2 + Math.random() * 2}s linear`;
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 30);
+            }
+        }
+        
+        // Say word using speech synthesis
+        function sayWord() {
+            const word = words[currentWordIndex].word;
+            const utterance = new SpeechSynthesisUtterance(word);
+            utterance.rate = 0.8;
+            utterance.pitch = 1.2;
+            speechSynthesis.speak(utterance);
+            createConfetti();
+        }
+        
+        // Load new random word
+        function newWord() {
+            const newIndex = Math.floor(Math.random() * words.length);
+            if (newIndex === currentWordIndex && words.length > 1) {
+                return newWord();
+            }
+            currentWordIndex = newIndex;
+            displayWord();
+            createConfetti();
+        }
+        
+        // Display current word
+        function displayWord() {
+            const word = words[currentWordIndex];
+            document.getElementById('wordDisplay').textContent = word.word;
+            document.getElementById('pronunciation').textContent = word.pronunciation;
+            document.getElementById('partOfSpeech').textContent = word.partOfSpeech;
+            document.getElementById('definition').textContent = word.definition;
+            document.getElementById('example').textContent = word.example;
+            document.getElementById('funFact').textContent = word.funFact;
+        }
+        
+        // Initialize
+        setDate();
+        loadStreak();
+        currentWordIndex = Math.floor(Math.random() * words.length);
+        displayWord();
+        
+        // Confetti on page load
+        setTimeout(createConfetti, 500);
+    </script>
+</body>
+</html>
